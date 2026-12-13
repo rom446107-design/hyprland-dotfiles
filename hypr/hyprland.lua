@@ -61,6 +61,7 @@ local menu = "rofi -show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/rofi/scripts/wallpaper.sh --restore")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("dunst")
 end)
 
 -------------------------------
@@ -437,6 +438,14 @@ hl.layer_rule({
 hl.layer_rule({
     name         = "waybar-blur",
     match        = { namespace = "^waybar$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+-- Размытие фона под уведомлениями dunst (namespace: notifications)
+hl.layer_rule({
+    name         = "dunst-blur",
+    match        = { namespace = "^notifications$" },
     blur         = true,
     ignore_alpha = 0.2,
 })

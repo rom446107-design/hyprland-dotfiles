@@ -3,8 +3,9 @@
 #
 #   ./install.sh
 #
-# Каталоги hypr, rofi, waybar, kitty, polybar, sptlrx связываются симлинками;
-# существующие каталоги, если их нет в репозитории, переименовываются в *.bak.<дата>.
+# Каталоги hypr, rofi, foot, waybar, kitty, polybar, sptlrx, dunst связываются
+# симлинками; существующие каталоги, если их нет в репозитории, переименовываются
+# в *.bak.<дата>.
 # ~/.Xresources копируется (шрифт/DPI).
 set -euo pipefail
 
@@ -12,7 +13,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
 mkdir -p "$cfg"
 
-for name in hypr rofi foot waybar kitty polybar sptlrx; do
+for name in hypr rofi foot waybar kitty polybar sptlrx dunst; do
     dest="$cfg/$name"
     if [[ -e "$dest" && ! -L "$dest" ]]; then
         backup="$dest.bak.$(date +%Y%m%d-%H%M%S)"
@@ -31,4 +32,4 @@ if [[ -f "$root/Xresources" ]]; then
     echo "  $HOME/.Xresources обновлён"
 fi
 
-echo "Готово: симлинки ~/.config/{hypr,rofi,waybar,kitty,polybar,sptlrx} -> $root созданы"
+echo "Готово: симлинки ~/.config/{hypr,rofi,foot,waybar,kitty,polybar,sptlrx,dunst} -> $root созданы"

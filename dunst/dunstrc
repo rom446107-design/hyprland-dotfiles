@@ -1,0 +1,106 @@
+# -*- conf -*-
+# dunst — графитовая тема, в тон foot/kitty, rofi/themes/graphite.rasi и waybar/style.css:
+#   фон #181818, текст #e6e6e6, акцент #9a9a9a
+# Полный список опций: man 5 dunst
+
+[global]
+    # ── Монитор и геометрия ─────────────────────────────────
+    monitor = 0
+    follow = mouse
+    width = 360
+    height = (64, 300)
+    origin = top-right
+    # 20px от правого края (как margin-right у waybar).
+    # Hyprland уже резервирует полосу waybar, поэтому 10px = зазор под ней.
+    offset = 20x10
+    notification_limit = 4
+
+    # ── Рамка, фон, скругление ──────────────────────────────
+    frame_width = 1
+    frame_color = "#9a9a9a66"
+    corner_radius = 14          # как у waybar
+    gap_size = 8
+    transparency = 0            # прозрачность задана в цветах urgency-секций
+    separator_height = 0        # без линии под заголовком — чище
+    padding = 14
+    horizontal_padding = 14
+    text_icon_padding = 10
+
+    # ── Шрифт и текст ───────────────────────────────────────
+    font = Mononoki Nerd Font 10
+    line_height = 4
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    word_wrap = yes
+    ellipsize = middle
+    ignore_newline = no
+    show_age_threshold = 60
+
+    # ── Поведение ───────────────────────────────────────────
+    sort = yes
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = no        # цветную полосу заменяет рамка
+    indicate_hidden = yes
+    idle_threshold = 120
+    sticky_history = yes
+    history_length = 20
+    always_run_script = true
+    ignore_dbusclose = false
+
+    # ── Иконки ──────────────────────────────────────────────
+    icon_position = left
+    icon_theme = Adwaita
+    min_icon_size = 24
+    max_icon_size = 32
+    enable_recursive_icon_lookup = true
+    icon_path = /usr/share/icons/Adwaita/16x16/status:/usr/share/icons/Adwaita/16x16/devices:/usr/share/icons/Adwaita/16x16/apps:/usr/share/icons/Adwaita/16x16/actions
+
+    # ── Прогресс-бар (громкость, загрузки и т.п.) ───────────
+    progress_bar = true
+    progress_bar_height = 4
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 150
+    progress_bar_max_width = 320
+    progress_bar_corner_radius = 2
+
+    # ── Wayland / действия мышью ────────────────────────────
+    layer = overlay
+    force_xwayland = false
+
+    dmenu = rofi -dmenu -p "Уведомления"
+    browser = xdg-open
+
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+# ── Низкий приоритет: тихие служебные сообщения ─────────────
+[urgency_low]
+    background = "#181818e0"    # 88% — как фон foot/kitty
+    foreground = "#cfcfcf"
+    frame_color = "#7d7d7d59"
+    highlight = "#7d7d7d"
+    timeout = 5
+
+# ── Обычные уведомления ─────────────────────────────────────
+[urgency_normal]
+    background = "#181818e0"
+    foreground = "#e6e6e6"
+    frame_color = "#9a9a9a66"
+    highlight = "#9a9a9a"
+    timeout = 8
+
+# ── Критичные: остаются на экране до закрытия ───────────────
+[urgency_critical]
+    background = "#261b1be0"    # графит с тёплым красноватым оттенком
+    foreground = "#e6e6e6"
+    frame_color = "#c26a6ab3"
+    highlight = "#c26a6a"
+    timeout = 0
+
+[experimental]
+    # Пауза таймера, пока курсор над уведомлением (Wayland)
+    pause_on_mouse_over = true

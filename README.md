@@ -24,11 +24,12 @@
 | Hyprland 0.56+       | `hypr/hyprland.lua`         | конфиг **на Lua** (не hyprlang): мониторы, окна, воркспейсы, бинды, blur |
 | Rofi                 | `rofi/config.rasi`<br>`rofi/themes/graphite.rasi` | лаунчер приложений, меню обоев (с превью), эмодзи, Wi-Fi, хоткеи, питание в одной теме; все меню — **без строки поиска** |
 | Waybar               | `waybar/config.jsonc`<br>`waybar/style.css` | воркспейсы, раскладка, часы, звук, сеть, приватность, питание, яркость, батарея |
+| Dunst                | `dunst/dunstrc`             | уведомления в палитре graphite: прозрачность 88%, blur, скругление 14 px, цвета low/normal/critical, прогресс-бар |
 | Kitty                | `kitty/kitty.conf`          | основной терминал: палитра `#e6e6e6` на `#181818`, прозрачность 0.88, cursor trail |
 | Polybar              | `polybar/config.ini`<br>`polybar/launch.sh` | X11-бар (остался с bspwm-времён): CPU, память, температура, звук, яркость, батарея, плеер |
 | sptlrx               | `sptlrx/config.yaml`        | текст песен Spotify (MPRIS): графитовая стилизация, режим «эстетик» через `~/.local/bin/lyrics` |
 | Xresources           | `Xresources`                | DPI/шрифт для X11-приложений (копируется в `~/.Xresources`) |
-| Установка            | `install.sh`                | симлинки `~/.config/{hypr,rofi,foot,waybar,kitty,polybar,sptlrx}` → этот репозиторий |
+| Установка            | `install.sh`                | симлинки `~/.config/{hypr,rofi,foot,waybar,kitty,polybar,sptlrx,dunst}` → этот репозиторий |
 
 ## Горячие клавиши
 
@@ -60,6 +61,7 @@ cd hyprland-dotfiles
 |--------------------------|-------|
 | `hyprland`              | композитор (Wayland) |
 | `waybar`, `rofi`        | бар и лаунчер |
+| `dunst`                 | демон уведомлений (тема в `dunst/dunstrc`) |
 | `swaybg`                | обои |
 | `kitty`                 | основной терминал (тема в `kitty/kitty.conf`) |
 | `polybar`               | X11-бар (опционально, для сессий bspwm/X11) |
@@ -73,9 +75,9 @@ cd hyprland-dotfiles
 
 ## Настройка
 
-- Палитра задаётся в трёх местах, чтобы всё менялось синхронно:
-  `rofi/themes/graphite.rasi`, `waybar/style.css`, `kitty/kitty.conf`, `sptlrx/config.yaml`
-  и `hypr/hyprland.lua` (цвета рамок окон).
+- Палитра задаётся в нескольких местах, чтобы всё менялось синхронно:
+  `rofi/themes/graphite.rasi`, `waybar/style.css`, `kitty/kitty.conf`, `dunst/dunstrc`,
+  `sptlrx/config.yaml` и `hypr/hyprland.lua` (цвета рамок окон).
 - Скрипты меню (`rofi/scripts/*.sh`) — самостоятельные, других зависимостей в репозитории нет.
 - При добавлении нового модуля в `waybar/config.jsonc` добавь его стиль в `waybar/style.css` (id вида `#language`).
 - Обои меняются через `Super + Shift + W`; последний выбор сохраняется в `~/.local/state/rofi-wallpaper` и восстанавливается при следующем входе.

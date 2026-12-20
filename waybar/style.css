@@ -66,7 +66,8 @@ window#waybar {
 #battery,
 #custom-launcher,
 #custom-power,
-#language {
+#language,
+#mpris {
     padding: 0 8px;
     color: #e6e6e6;
 }
@@ -81,6 +82,26 @@ window#waybar {
     font-weight: 700;
     letter-spacing: 0.5px;
     min-width: 26px;
+}
+
+#image {
+    padding: 0 4px 0 8px;
+    margin: 3px 0;
+}
+
+#image.empty {
+    padding: 0;
+    margin: 0;
+}
+
+#mpris {
+    padding-left: 6px;
+    color: #9a9a9a;
+    font-weight: 500;
+}
+
+#mpris:hover {
+    color: #e6e6e6;
 }
 
 #custom-launcher {

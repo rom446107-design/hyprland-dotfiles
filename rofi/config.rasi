@@ -31,4 +31,8 @@ configuration {
     case-smart: true;
     cycle: true;
     hover-select: true;
+
+    /* Не менять высоту окна при фильтрации: список всегда занимает lines.
+     * Так rofi не «прыгает» и не нужна медленная анимация слоя в Hyprland. */
+    fixed-num-lines: true;
 }

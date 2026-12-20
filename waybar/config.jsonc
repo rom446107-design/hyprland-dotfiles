@@ -18,7 +18,9 @@
     "modules-left": [
         "custom/launcher",
         "hyprland/workspaces",
-        "hyprland/language"
+        "hyprland/language",
+        "image#album-art",
+        "mpris"
     ],
     "modules-center": [
         "clock"
@@ -55,6 +57,35 @@
         "format": "{}",
         "format-en": "EN",
         "format-ru": "RU"
+    },
+
+    // Обложка текущего трека (файл готовит scripts/album-art.sh)
+    "image#album-art": {
+        "exec": "~/.config/waybar/scripts/album-art.sh",
+        "size": 26,
+        "interval": 2,
+        "on-click": "playerctl -p playerctld play-pause",
+        "on-click-middle": "playerctl -p playerctld previous",
+        "tooltip": false
+    },
+
+    // MPRIS: Яндекс Музыка, Spotify и другие плееры.
+    // playerctld следует за активным плеером, поэтому имя chromium.instanceXXXX не важно.
+    "mpris": {
+        "player": "playerctld",
+        "format": "{status_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "dynamic-order": ["artist", "title"],
+        "dynamic-separator": " — ",
+        "max-length": 32,
+        "status-icons": {
+            "playing": "\uf04b",
+            "paused": "\uf04c"
+        },
+        "tooltip-format": "{player} · {album}\n{artist} — {title}",
+        "on-click": "playerctl -p playerctld play-pause",
+        "on-click-middle": "playerctl -p playerctld previous",
+        "on-click-right": "playerctl -p playerctld next"
     },
 
     "clock": {

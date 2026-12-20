@@ -26,9 +26,8 @@ Hyprland + Rofi + Waybar на CachyOS, ноутбук 1366×768.
 | Kitty      | `kitty/kitty.conf` | терминал: прозрачность 0.88, cursor trail |
 | Foot       | `foot/foot.ini` | запасной терминал |
 | Polybar    | `polybar/config.ini` | X11-бар (для bspwm) |
-| sptlrx     | `sptlrx/config.yaml` | текст песен Spotify по MPRIS |
 | Xresources | `Xresources` | DPI/шрифт для X11 |
-| Установка  | `install.sh` | симлинки `~/.config/{hypr,rofi,foot,waybar,kitty,polybar,sptlrx,dunst}` |
+| Установка  | `install.sh` | симлинки `~/.config/{hypr,rofi,foot,waybar,kitty,polybar,dunst}` |
 
 ## Хоткеи
 
@@ -61,7 +60,7 @@ cd hyprland-dotfiles
 
 ## Заметки
 
-- Палитра задаётся в `rofi/themes/graphite.rasi`, `waybar/style.css`, `kitty/kitty.conf`, `dunst/dunstrc`, `sptlrx/config.yaml` и `hypr/hyprland.lua` (рамки окон).
+- Палитра задаётся в `rofi/themes/graphite.rasi`, `waybar/style.css`, `kitty/kitty.conf`, `dunst/dunstrc` и `hypr/hyprland.lua` (рамки окон).
 - Обои: последний выбор хранится в `~/.local/state/rofi-wallpaper` и восстанавливается при входе.
 - Окно хоткеев читает `hyprctl binds -j` на лету; описания — таблица `DESC` в `rofi/scripts/keybinds.sh`.
 - Обложка трека в Waybar: `waybar/scripts/album-art.sh` кэширует `mpris:artUrl` в `~/.cache/waybar-album-art/`.

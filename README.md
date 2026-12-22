@@ -10,6 +10,7 @@
 
 <p align="center">
     <img src=".github/desktop.png" alt="Рабочий стол" width="640"/>
+    <img src=".github/tiling.png" alt="Тайлинг" width="640"/>
 </p>
 
 # hyprland-dotfiles
